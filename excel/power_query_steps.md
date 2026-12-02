@@ -1,25 +1,15 @@
-# Dataset Overview & Data Dictionary
+# Excel Power Query Cleaning & Preparation Log
 
-## Source
-- **Dataset:** World Bank Real-Time Food Prices (RTFP) — Nigeria (`NGA_RTFP_mkt_2007_2026-09-28.csv`)
-- **Coverage:** January 2007 – September 2026 (`17,538` market-month records across Nigerian states, markets, geopolitical zones, and national/market averages)
-- **Currency:** Nigerian Naira (`NGN`)
+## Source File
+- **Raw File:** `NGA_RTFP_mkt_2007_2026-09-28.csv` (`17,538` rows × `125` columns, January 2007 – September 2026)
+- **Exported File:** `NGA_RTFP_mkt_2007_2026-09-28_2.csv` (`17,538` rows × `24` columns)
 
-> **Note on Large Files:** Raw and processed `.csv` / `.zip` files are excluded via `.gitignore` to keep the repository lightweight. You can download the original dataset from the World Bank Microdata Library (Real-Time Food Prices) and follow the steps in `excel/power_query_steps.md` to reproduce `NGA_RTFP_mkt_2007_2026-09-28_2.csv`.
+## Why I Trimmed to 24 Columns Before Reshaping
+Attempting wide unpivoting across all columns inside Excel Power Query can balloon row counts into the millions and slow down Excel. Keeping **24 focused columns** (location, date/time, 16 closing price `c_<item>` columns, and the 2 food price index columns) keeps Excel responsive while preserving `100%` non-zero closing price coverage for the analysis.
 
-## Folder Layout
-- `data/raw/` — Original downloaded World Bank RTFP files (`125` columns, `17,538` rows)
-- `data/processed/` — Cleaned `24`-column CSV exported from Excel Power Query for MySQL ingestion
-
-## Selected Core Columns (24 Columns)
-| Column Name | Data Type | Description |
-| :--- | :--- | :--- |
-| `adm1_name` | Text | State name (standardized `Kano State (1)` → `Kano`) or aggregate group (`National Average`, `Market Average`, `Geopolitical Zone`) |
-| `adm2_name` | Text | Local Government Area (LGA) or sub-region |
-| `mkt_name` | Text | Specific market name or aggregate label |
-| `price_date` | Date | Monthly observation date (`2007-01-01` to `2026-09-01`) |
-| `year` | Integer | Calendar year (`2007`–`2026`) |
-| `month` | Integer | Calendar month (`1`–`12`) |
-| `c_<commodity>` (16 columns) | Decimal | Monthly closing price (`NGN`) for 16 staple foods: `beans`, `eggs`, `fish`, `gari_fao`, `groundnuts`, `maize_fao`, `maize_flour`, `meat_beef`, `meat_goat`, `milk`, `millet`, `onions`, `rice`, `rice_fao`, `sorghum_fao`, `yam` |
-| `c_food_price_index` | Decimal | Closing composite Food Price Index |
-| `inflation_food_price_index` | Decimal | Year-over-Year (YoY) inflation rate of the Food Price Index (%) |
+## Power Query Transformation Steps
+1. **Load CSV:** Connected to `NGA_RTFP_mkt_2007_2026-09-28.csv` in Excel Power Query.
+2. **Choose Columns (24 Core Columns):** Kept `adm1_name`, `adm2_name`, `mkt_name`, `price_date`, `year`, `month`, the 16 `c_*` closing price columns (`c_beans`, `c_eggs`, `c_fish`, `c_gari_fao`, `c_groundnuts`, `c_maize_fao`, `c_maize_flour`, `c_meat_beef`, `c_meat_goat`, `c_milk`, `c_millet`, `c_onions`, `c_rice`, `c_rice_fao`, `c_sorghum_fao`, `c_yam`), `c_food_price_index`, and `inflation_food_price_index`.
+3. **Standardize State & Location Text:** Trimmed extra spaces on text fields and replaced `Kano State (1)` with `Kano` in `adm1_name` for consistent state grouping.
+4. **Set Data Types:** Formatted `price_date` as **Date**, `year` and `month` as **Whole Number**, and all `c_*` price and index columns as **Decimal Number**.
+5. **Export Cleaned CSV:** Loaded the cleaned table to the worksheet/CSV and saved as `NGA_RTFP_mkt_2007_2026-09-28_2.csv` in `data/processed/`.

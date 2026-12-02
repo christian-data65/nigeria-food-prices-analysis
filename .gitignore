@@ -1,0 +1,9 @@
+~$*
+*.tmp
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.zip
+.DS_Store
+Thumbs.db

@@ -4,7 +4,6 @@
 -- Data Source: Imported directly via MySQL Workbench Table Data Import Wizard
 -- ============================================================================
 
-USE nigeria_food_prices;
 
 -- Question 1: How wide is our market coverage across Nigeria?
 SELECT

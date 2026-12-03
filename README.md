@@ -60,3 +60,38 @@ Analyzed **17,538 market price records** covering **16 staple food commodities**
 - `README.md` — Project summary, 9 business questions, data insights, and dashboard preview
 - `sql/01_business_analysis.sql` — All 9 MySQL queries with clear comments
 - `screenshots/` — MySQL Workbench result tables and Power BI / Excel visuals
+
+1. <img width="1364" height="720" alt="image" src="https://github.com/user-attachments/assets/8c43d49e-eb8e-49e7-8758-8f275afa3c94" />
+
+2. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/085f0e26-ab09-4e8c-9a97-79da93e18173" />
+
+3. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/39bb3e18-3ab3-48e2-b692-942e707b1a36" />
+
+4. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/6e83c351-d691-4fd3-bb56-28fda5d25d6c" />
+
+5. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f79a1584-d3db-4fcb-a07f-b64f0847b9d0" />
+
+6. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f1ea7941-9182-441c-8604-c5fa5266f3b4" />
+
+7. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/973ae720-23b5-4e28-b28c-e5fb759ce206" />
+
+8. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/7268d44c-0001-4430-835d-40a4fd319ec9" />
+
+9. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/da352e51-566b-4976-b2ca-e1b70e9c18d7" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

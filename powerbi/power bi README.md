@@ -9,3 +9,7 @@
 2. **Commodity Deep Dive:** Interactive slicer comparing closing prices (`NGN`) and cumulative percentage growth across all 16 staple foods.
 3. **Regional & Market Comparison:** State-level (`adm1_name`) and market-level (`mkt_name`) price disparities, excluding national/zonal aggregate rows.
 4. **Seasonality & Volatility:** Monthly price patterns across harvest vs. lean seasons.
+
+
+
+<img width="910" height="511" alt="image" src="https://github.com/user-attachments/assets/480b71a0-e65d-433d-916d-cf93f4aa8815" />

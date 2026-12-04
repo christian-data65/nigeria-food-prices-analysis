@@ -79,6 +79,7 @@ Analyzed **17,538 market price records** covering **16 staple food commodities**
 
 9. <img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/da352e51-566b-4976-b2ca-e1b70e9c18d7" />
 
+<img width="910" height="511" alt="image" src="https://github.com/user-attachments/assets/9d15dd4d-4272-45bd-bfa0-9aa6c47b5cec" />
 
 
 
